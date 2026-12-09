@@ -24,6 +24,30 @@
           "value": "该恒等式将矩阵求逆化为严格递增路径的有限加权和。这些路径权重进入原文式 (10) 的临界迭代公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The first row uses the zero step delta. Positive paths with no increasing sequence have weight zero. The one by one case is included under all three coefficient conditions.",
+        "correspondence": {
+          "conclusion": "At each positive size a normalized chain exists. Every such matrix has a determinant that is a unit in the reals and satisfies the upper triangular inverse entry identity from the paper.",
+          "correspondence": "Lean shifts each paper row and column down by one. The shift identifies the paper row minus one with k.val and preserves the order of both indices.",
+          "definitions": "Eq. (2) supplies coefficient matrix entries. The normalization on pp. 6–7 specifies the chain. The definition of σ on p. 7 supplies the base case and the increasing edge product.",
+          "hypotheses": "The real coefficients have zero constant term, linear coefficient one, and nonzero quadratic coefficient. The last condition supplies the divisor in the source recursion.",
+          "reviewer": "site-review-bleumCtPnZwmmbrcdkHdfY0MTH8Z8dn8LE7c3Ov4d8k",
+          "scope": "The registered statement concerns formal coefficients and finite positive principal blocks. Analytic convergence, long term dynamics and other questions from the paper are outside this target.",
+          "source_statement": "In §2.2, p. 7, after the weighted increasing path examples, the authors conjecture W⁻¹(k,j)=σ(k−1,j) for j≥k≥1. The finite formulation follows the scope registered in issue 24105."
+        },
+        "dependencies": "The target uses Mathlib real scalars, formal power series, finite sums, determinants and matrix inverse. The presently cited proof uses the fixed TrureTuring claim with these same definitions.",
+        "domains": "The sequence is indexed by natural numbers with real scalar values. All matrix and endpoint indices are Fin n and the path edge count is a natural number.",
+        "evidence": {
+          "audit_sha256": "b35a40bc07e626d4113f1dbb72bb36ae19c09b8f99d95b9558e6a73f9a7f9d7a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7867955ba7e4e217c065d0666a1c76a22602b2926f6494a7b9abad7212d21173"
+        },
+        "nonvacuity": "The coefficients of x+x² satisfy the hypotheses. The assertion includes a chain witness for every allowed sequence and size before requiring the conclusion of each such chain.",
+        "preparer": "site-publication-adb70d7b9ae547be6e70fd4f2877bf40cf34bf7a",
+        "reviewer": "site-review-bleumCtPnZwmmbrcdkHdfY0MTH8Z8dn8LE7c3Ov4d8k",
+        "source_sha256": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8",
+        "target_digest": "9b178b162703d649d84d61abac261eb741c6180e8ada71105d344ac675a4bf53"
+      },
       "source": {
         "authors": [
           "Nicolas Grosjean",
@@ -35,7 +59,7 @@
         "revision": "adb70d7b9ae547be6e70fd4f2877bf40cf34bf7a",
         "sha256": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b178b162703d649d84d61abac261eb741c6180e8ada71105d344ac675a4bf53"
     }
   }

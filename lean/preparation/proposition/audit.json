@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quadratic hypothesis is global, including size one, even though that size has no superdiagonal entry on which to divide.",
+      "clause": "critical-coefficients",
+      "conclusion": "For each positive size, these hypotheses govern both the existence of a normalized chain and the claim about every such chain.",
+      "definitions": "Alpha zero is the constant term, alpha one is the linear term, and alpha two is the coefficient of the quadratic term of the formal series.",
+      "dependencies": "The superdiagonal identity follows from coefficient extraction and supplies a nonzero adjacent entry for each existing adjacent index.",
+      "hypotheses": "The constant coefficient vanishes, the linear coefficient equals one, and the quadratic coefficient can have either nonzero real sign.",
+      "nonvacuity": "The sequence with alpha one and alpha two equal to one and every other coefficient zero satisfies the conditions.",
+      "quantifiers": "Every sequence indexed by the natural numbers is quantified over the reals, with a separate implication for each critical coefficient condition.",
+      "scope_and_credit": "The critical setting and superdiagonal are due to Grosjean and Huillet in §2.2, p. 6. The archive makes the implicit division condition explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to one the only coefficient entry is [x]φ(x)=1. Entries below the diagonal vanish because φ has zero constant term.",
+      "clause": "carleman-truncation",
+      "conclusion": "The same coefficient matrix determines the action on columns and the weights of increasing paths throughout the frozen target.",
+      "definitions": "The degree is the paper column index and the power is the paper row index. The Lean definition therefore adds one to each Fin coordinate.",
+      "dependencies": "The entry depends on finitely many coefficients. Lean uses Mathlib formal power series and finite matrices over the real numbers.",
+      "hypotheses": "The coefficient at index zero in PowerSeries.mk α vanishes by the first hypothesis, so this series starts with the linear term.",
+      "nonvacuity": "The polynomial φ(x)=x+x² defines the matrix at every positive size and illustrates the permitted coefficient domain.",
+      "quantifiers": "For each positive N both matrix indices range from one through N, represented by zero based row and column indices in Fin n.",
+      "scope_and_credit": "The matrix comes from §2, p. 2, Eq. (2). The registered target takes its positive principal blocks in the formal coefficient setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column one the conditional selects the zero vector. The predecessor index is used only for later columns. At size one the sole column is e₁.",
+      "clause": "normalized-column-chain",
+      "conclusion": "The predicate fixes exactly the column equations, first coordinate normalization and support used for W in the frozen manuscript.",
+      "definitions": "Subtracting the identity moves the current column to the left. The resulting action is zero on column one and gives the previous column thereafter.",
+      "dependencies": "The action is Mathlib matrix times column vector, with the subtracted one denoting the identity matrix of the same finite size.",
+      "hypotheses": "The first row is one at column one and zero elsewhere. Upper triangular support then forces the first column to be the first coordinate vector.",
+      "nonvacuity": "The paper recursion motivates the existence conjunct at arbitrary positive size. For size one the one by one identity satisfies all three predicate components.",
+      "quantifiers": "The chain equations quantify over each column, and the first row and upper triangular conditions quantify over all pairs of indices.",
+      "scope_and_credit": "The normalization comes from §2.2, pp. 6–7. The paper chooses a zero first coordinate for later columns to simplify its calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero edges give the delta at paper index one. For positive m there can be no path to a paper index j≤m, giving zero.",
+      "clause": "increasing-path-weights",
+      "conclusion": "The recurrence equals the sum of products over the manuscript paths, with endpoints in the same principal truncation.",
+      "definitions": "The positive step sums over each allowed penultimate index i<j and multiplies the shorter path weight by P(i,j), the final directed edge.",
+      "dependencies": "The recursion uses finite sums and entry values of the same coefficient matrix. A path ending at j only uses indices at most j.",
+      "hypotheses": "Strict increase excludes equal and descending indices, and all considered paths begin at paper index one by the zero edge initial value.",
+      "nonvacuity": "For any size containing column two there is exactly one one edge path from one to two, with weight equal to the nonzero quadratic coefficient.",
+      "quantifiers": "The recurrence defines σ at every natural edge count and every endpoint in Fin n, starting at Lean index zero.",
+      "scope_and_credit": "The weighted paths, empty case and zero step value are all specified in §2.2, p. 7, immediately before the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For size one the first column is e₁ and P is the identity, so existence has its expected meaning at the lower size bound.",
+      "clause": "chain-existence",
+      "conclusion": "The first conjunct asserts that a normalized chain exists. The following universal assertion applies to each matrix satisfying that predicate.",
+      "definitions": "The witness is a real n by n matrix satisfying the complete normalized upper triangular chain predicate.",
+      "dependencies": "The source constructs the normalized columns using division by adjacent nonzero entries, which are ensured by i times the nonzero quadratic coefficient.",
+      "hypotheses": "The three coefficient restrictions and positivity of size precede this conjunct in the frozen Lean proposition.",
+      "nonvacuity": "This conjunct supplies a witness for each admissible pair of parameters and gives content to the subsequent universal assertion.",
+      "quantifiers": "The existential witness is inside the quantifiers over arbitrary permitted α and positive n, so it can depend on both parameters.",
+      "scope_and_credit": "The chain construction is supplied in §2.2, p. 6. The archive and issue 24105 retain it as an explicit finite proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N equal to one the normalized matrix has sole entry one. At larger sizes the determinant unit condition has the same interpretation.",
+      "clause": "invertibility",
+      "conclusion": "The conclusion requires invertibility of every normalized chain as well as the identity for the specified inverse entries.",
+      "definitions": "A unit determinant over the reals is equivalent to nonsingularity. It licenses the ordinary inverse represented by Lean matrix inverse.",
+      "dependencies": "The determinant and inverse use Mathlib finite square matrices over the field of real numbers with the same index type on both axes.",
+      "hypotheses": "For this universal conclusion, the quantified matrix is assumed to satisfy every part of IsJordanChain.",
+      "nonvacuity": "The separate existence conjunct supplies a chain for every permitted sequence and size, so the determinant guarantee applies to actual witnesses.",
+      "quantifiers": "For each permitted sequence and positive size, the determinant condition is universally required of each normalized matrix.",
+      "scope_and_credit": "The source uses W inverse on p. 7 and gives a nonzero diagonal under its construction on p. 6. The frozen formulation states nonsingularity explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Paper row one uses the zero edge delta. On the diagonal j=k the endpoint is reachable in exactly k−1 strictly increasing steps.",
+      "clause": "inverse-entry-formula",
+      "conclusion": "The asserted direction is the positive equality expressing W inverse entries as σ, with the exact upper triangular range from the paper.",
+      "definitions": "Paper row k has Lean value k−1, so k.val is the edge count. The shifted column j is the endpoint argument and the inverse entry column.",
+      "dependencies": "The identity relies on the real coefficient matrix and the normalized columns and uses the finite path recurrence with the same truncation.",
+      "hypotheses": "The identity is asserted under the coefficient and size hypotheses and the full chain predicate, together with the determinant unit conclusion.",
+      "nonvacuity": "The chain existence conjunct prevents vacuity, and N equal to one already supplies the row and column pair to which the formula applies.",
+      "quantifiers": "For every normalized W and every Fin n pair with k≤j, the equation compares the entry at that row and column to one path sum.",
+      "scope_and_credit": "Grosjean and Huillet state the identity as a conjecture on p. 7 before Eq. (10). The fixed TrureTuring result proves the registered finite scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7867955ba7e4e217c065d0666a1c76a22602b2926f6494a7b9abad7212d21173",
+  "repository": "lean4human/L4H-20261209-172009-761A-GrosjeanHuilletCarlemanInverse",
+  "reviewer_operation": "site-review-bleumCtPnZwmmbrcdkHdfY0MTH8Z8dn8LE7c3Ov4d8k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the coefficient and size domain, the coefficient matrix, normalized column equations and support, the positive and zero step path weights, existence of a chain, invertibility of every such chain and the constrained inverse identity. Each has a literal manuscript anchor and a literal Lean anchor. The first superdiagonal identity follows from the coefficient definition and justifies the quadratic restriction. The source conjecture concerns the triangular inverse entry and the archive fixes its finite reading.",
+  "source_digest": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8",
+  "target_id": "proposition"
+}

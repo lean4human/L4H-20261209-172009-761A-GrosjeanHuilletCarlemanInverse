@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The coefficients are real, $\\alpha_0=0$, $\\alpha_1=1$, $\\alpha_2\\ne0$, and $N$ is a positive integer. In the paper's critical case $P_N(i,i+1)=i\\alpha_2$, so the normalization recursion uses the nonzero coefficient $\\alpha_2$. All coefficients are taken formally.",
+      "id": "critical-coefficients",
+      "lean_fragment": "  ∀ α : ℕ → ℝ, α 0 = 0 → α 1 = 1 → α 2 ≠ 0 →\n    ∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\alpha_r)_{r\\ge 0}$ be a real sequence with $\\alpha_0=0$, $\\alpha_1=1$, and $\\alpha_2\\ne0$. Form the formal power series $\\phi(x)=\\sum_{r\\ge 1}\\alpha_r x^r$. For each integer $N\\ge 1$, let $P_N$ be its principal Carleman truncation, with entries $P_N(i,j)=[x^j]\\phi(x)^i$ for $1\\le i,j\\le N$.",
+      "id": "carleman-truncation",
+      "lean_fragment": "noncomputable def GrosjeanHuilletCarlemanInverse.carleman (α : ℕ → ℝ) (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => PowerSeries.coeff (j.val + 1) ((PowerSeries.mk α) ^ (i.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $W=[w_1,\\ldots,w_N]$. A normalized upper triangular Jordan-chain matrix for $P_N$ has $w_1=e_1=(1,0,\\ldots,0)^{\\mathsf T}$ and $P_Nw_1=w_1$. For $2\\le k\\le N$ it satisfies $P_Nw_k=w_{k-1}+w_k$ and $w_k(1)=0$. For all $k$, it has $w_k(i)=0$ when $i>k$.",
+      "id": "normalized-column-chain",
+      "lean_fragment": "def GrosjeanHuilletCarlemanInverse.IsJordanChain (α : ℕ → ℝ) (n : ℕ) (w : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ j, (GrosjeanHuilletCarlemanInverse.carleman α n - 1) *ᵥ (fun i => w i j) =\n    if h : j.val = 0 then 0 else fun i => w i ⟨j.val - 1, by omega⟩) ∧\n  (∀ i j, i.val = 0 → w i j = if j.val = 0 then 1 else 0) ∧\n  (∀ i j, j < i → w i j = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 1$, let $\\sigma(m,j)$ sum $\\prod_{\\ell=1}^m P_N(i_\\ell,i_{\\ell+1})$ over all paths $1=i_1<\\cdots<i_{m+1}=j$. An empty sum is zero, in particular for $j\\le m$. Set $\\sigma(0,j)=\\delta_{1j}$, which equals $1$ at $j=1$ and $0$ otherwise.",
+      "id": "increasing-path-weights",
+      "lean_fragment": "noncomputable def GrosjeanHuilletCarlemanInverse.sigma (α : ℕ → ℝ) (n : ℕ) : ℕ → Fin n → ℝ\n  | 0, j => if j.val = 0 then 1 else 0\n  | m + 1, j => ∑ i : Fin n,\n      if i < j then GrosjeanHuilletCarlemanInverse.sigma α n m i * GrosjeanHuilletCarlemanInverse.carleman α n i j else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such sequence and every $N\\ge 1$, prove that a normalized upper triangular Jordan-chain matrix exists and that every such $W$ is invertible and satisfies",
+      "id": "chain-existence",
+      "lean_fragment": "      (∃ w, GrosjeanHuilletCarlemanInverse.IsJordanChain α n w) ∧\n      ∀ w, GrosjeanHuilletCarlemanInverse.IsJordanChain α n w →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such sequence and every $N\\ge 1$, prove that a normalized upper triangular Jordan-chain matrix exists and that every such $W$ is invertible and satisfies",
+      "id": "invertibility",
+      "lean_fragment": "      ∀ w, GrosjeanHuilletCarlemanInverse.IsJordanChain α n w →\n        IsUnit w.det ∧ ∀ k j : Fin n, k ≤ j → w⁻¹ k j = GrosjeanHuilletCarlemanInverse.sigma α n k.val j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such sequence and every $N\\ge 1$, prove that a normalized upper triangular Jordan-chain matrix exists and that every such $W$ is invertible and satisfies\n$$\n(W^{-1})_{k,j}=\\sigma(k-1,j)\\qquad(1\\le k\\le j\\le N).\n$$",
+      "id": "inverse-entry-formula",
+      "lean_fragment": "      ∀ w, GrosjeanHuilletCarlemanInverse.IsJordanChain α n w →\n        IsUnit w.det ∧ ∀ k j : Fin n, k ≤ j → w⁻¹ k j = GrosjeanHuilletCarlemanInverse.sigma α n k.val j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-adb70d7b9ae547be6e70fd4f2877bf40cf34bf7a",
+  "reading": {
+    "en": {
+      "contribution": "For every positive principal size and real coefficient sequence in the stated critical case, there is a normalized chain, and each such chain is invertible with the prescribed inverse entries.",
+      "credit": "Nicolas Grosjean and Thierry Huillet give the normalized chain and pose the inverse identity in arXiv:1610.05919v1, §2.2, pp. 6–7. TrureTuring proves the registered finite claim in the fixed result declaration.",
+      "motivation": "The inverse entries give the weights used in the critical iteration expression in Eq. (10). Increasing paths express them using only coefficients in a finite principal block.",
+      "statement": "Let $(\\alpha_r)_{r\\ge 0}$ be a real sequence with $\\alpha_0=0$, $\\alpha_1=1$, and $\\alpha_2\\ne0$. Form the formal power series $\\phi(x)=\\sum_{r\\ge 1}\\alpha_r x^r$. For each integer $N\\ge 1$, let $P_N$ be its principal Carleman truncation, with entries $P_N(i,j)=[x^j]\\phi(x)^i$ for $1\\le i,j\\le N$.\n\nWrite $W=[w_1,\\ldots,w_N]$. A normalized upper triangular Jordan-chain matrix for $P_N$ has $w_1=e_1=(1,0,\\ldots,0)^{\\mathsf T}$ and $P_Nw_1=w_1$. For $2\\le k\\le N$ it satisfies $P_Nw_k=w_{k-1}+w_k$ and $w_k(1)=0$. For all $k$, it has $w_k(i)=0$ when $i>k$.\n\nFor $m\\ge 1$, let $\\sigma(m,j)$ sum $\\prod_{\\ell=1}^m P_N(i_\\ell,i_{\\ell+1})$ over all paths $1=i_1<\\cdots<i_{m+1}=j$. An empty sum is zero, in particular for $j\\le m$. Set $\\sigma(0,j)=\\delta_{1j}$, which equals $1$ at $j=1$ and $0$ otherwise.\n\nFor every such sequence and every $N\\ge 1$, prove that a normalized upper triangular Jordan-chain matrix exists and that every such $W$ is invertible and satisfies\n$$\n(W^{-1})_{k,j}=\\sigma(k-1,j)\\qquad(1\\le k\\le j\\le N).\n$$",
+      "title": "Grosjean–Huillet conjecture on the inverse of a critical Carleman Jordan chain"
+    },
+    "zh": {
+      "contribution": "对题设临界情形中的每个实数列及每个正整数截断阶数，断言归一化链存在，并给出每条这样的链的可逆性和指定逆矩阵条目。",
+      "credit": "Nicolas Grosjean 与 Thierry Huillet 在 arXiv:1610.05919v1 第 2.2 节第 6–7 页给出归一化链并提出求逆猜想。TrureTuring 的固定 result 声明给出登记有限命题的证明。",
+      "motivation": "逆矩阵条目给出原文式 (10) 中临界迭代所用的权重。每个权重可由有限主块内的严格递增路径计算。",
+      "statement": "设 $(\\alpha_r)_{r\\ge 0}$ 为实数列，满足 $\\alpha_0=0$、$\\alpha_1=1$、$\\alpha_2\\ne0$。令 $\\phi(x)=\\sum_{r\\ge 1}\\alpha_r x^r$ 为形式幂级数。对每个整数 $N\\ge 1$，取其 Carleman 矩阵的 $N$ 阶主截断 $P_N$，其元素为 $P_N(i,j)=[x^j]\\phi(x)^i$（$1\\le i,j\\le N$）。\n\n记 $W=[w_1,\\ldots,w_N]$。称 $W$ 为 $P_N$ 的归一化上三角 Jordan 链矩阵，如果 $w_1=e_1=(1,0,\\ldots,0)^{\\mathsf T}$ 且 $P_Nw_1=w_1$，对 $2\\le k\\le N$ 有 $P_Nw_k=w_{k-1}+w_k$ 与 $w_k(1)=0$，并且对每个 $k$，当 $i>k$ 时有 $w_k(i)=0$。\n\n对 $m\\ge 1$，令 $\\sigma(m,j)$ 为沿所有严格递增路径 $1=i_1<\\cdots<i_{m+1}=j$ 的权重 $\\prod_{\\ell=1}^m P_N(i_\\ell,i_{\\ell+1})$ 之和。空和取零，特别地，$j\\le m$ 时为零。令 $\\sigma(0,j)=\\delta_{1j}$，即 $j=1$ 时为 $1$，其余为 $0$。\n\n证明对每个满足上述条件的实数列与每个 $N\\ge 1$，均存在归一化上三角 Jordan 链矩阵，且每个这样的 $W$ 都可逆，并满足\n$$\n(W^{-1})_{k,j}=\\sigma(k-1,j)\\qquad(1\\le k\\le j\\le N).\n$$",
+      "title": "Grosjean–Huillet 关于临界 Carleman 矩阵的 Jordan 链逆矩阵的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172009-761A-GrosjeanHuilletCarlemanInverse",
+  "review_scope": {
+    "boundary_cases": "The first row uses the zero step delta. Positive paths with no increasing sequence have weight zero. The one by one case is included under all three coefficient conditions.",
+    "correspondence": {
+      "conclusion": "At each positive size a normalized chain exists. Every such matrix has a determinant that is a unit in the reals and satisfies the upper triangular inverse entry identity from the paper.",
+      "correspondence": "Lean shifts each paper row and column down by one. The shift identifies the paper row minus one with k.val and preserves the order of both indices.",
+      "definitions": "Eq. (2) supplies coefficient matrix entries. The normalization on pp. 6–7 specifies the chain. The definition of σ on p. 7 supplies the base case and the increasing edge product.",
+      "hypotheses": "The real coefficients have zero constant term, linear coefficient one, and nonzero quadratic coefficient. The last condition supplies the divisor in the source recursion.",
+      "reviewer": "site-review-bleumCtPnZwmmbrcdkHdfY0MTH8Z8dn8LE7c3Ov4d8k",
+      "scope": "The registered statement concerns formal coefficients and finite positive principal blocks. Analytic convergence, long term dynamics and other questions from the paper are outside this target.",
+      "source_statement": "In §2.2, p. 7, after the weighted increasing path examples, the authors conjecture W⁻¹(k,j)=σ(k−1,j) for j≥k≥1. The finite formulation follows the scope registered in issue 24105."
+    },
+    "dependencies": "The target uses Mathlib real scalars, formal power series, finite sums, determinants and matrix inverse. The presently cited proof uses the fixed TrureTuring claim with these same definitions.",
+    "domains": "The sequence is indexed by natural numbers with real scalar values. All matrix and endpoint indices are Fin n and the path edge count is a natural number.",
+    "nonvacuity": "The coefficients of x+x² satisfy the hypotheses. The assertion includes a chain witness for every allowed sequence and size before requiring the conclusion of each such chain.",
+    "preparer": "site-publication-adb70d7b9ae547be6e70fd4f2877bf40cf34bf7a",
+    "reviewer": "site-review-bleumCtPnZwmmbrcdkHdfY0MTH8Z8dn8LE7c3Ov4d8k",
+    "source_sha256": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8",
+    "target_digest": "9b178b162703d649d84d61abac261eb741c6180e8ada71105d344ac675a4bf53"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicolas Grosjean",
+      "Thierry Huillet"
+    ],
+    "locator": "§2.2, p. 7, the unnumbered conjecture immediately after the definition and examples of σ, before Eq. (10). The normalized chain and its first superdiagonal are in §2.2, p. 6. The Carleman matrix is defined by Eq. (2), §2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Grosjean and Huillet prescribe the normalized chain and its recursion on p. 6, and state the inverse-entry identity as a conjecture on p. 7 immediately before using it in Eq. (10).",
+    "revision": "adb70d7b9ae547be6e70fd4f2877bf40cf34bf7a",
+    "sha256": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8"
+  },
+  "source_digest": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8",
+  "sources": {
+    "README.md": {
+      "sha256": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\n/-- Principal truncation of the coefficient matrix of the powers of the source series. -/\nnoncomputable def GrosjeanHuilletCarlemanInverse.carleman (α : ℕ → ℝ) (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => PowerSeries.coeff (j.val + 1) ((PowerSeries.mk α) ^ (i.val + 1))\n\n/-- The source's normalized upper triangular Jordan chain, with indices shifted by one. -/\ndef GrosjeanHuilletCarlemanInverse.IsJordanChain (α : ℕ → ℝ) (n : ℕ) (w : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ j, (GrosjeanHuilletCarlemanInverse.carleman α n - 1) *ᵥ (fun i => w i j) =\n    if h : j.val = 0 then 0 else fun i => w i ⟨j.val - 1, by omega⟩) ∧\n  (∀ i j, i.val = 0 → w i j = if j.val = 0 then 1 else 0) ∧\n  (∀ i j, j < i → w i j = 0)\n\n/-- Increasing-path sum: append the final edge to each shorter path from index zero.\nThe zero-edge path has weight one exactly at index zero. -/\nnoncomputable def GrosjeanHuilletCarlemanInverse.sigma (α : ℕ → ℝ) (n : ℕ) : ℕ → Fin n → ℝ\n  | 0, j => if j.val = 0 then 1 else 0\n  | m + 1, j => ∑ i : Fin n,\n      if i < j then GrosjeanHuilletCarlemanInverse.sigma α n m i * GrosjeanHuilletCarlemanInverse.carleman α n i j else 0\n\n/-- Every critical principal truncation has a normalized Jordan chain, and every such\nchain has inverse entries given by the source's increasing-path sum. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℕ → ℝ, α 0 = 0 → α 1 = 1 → α 2 ≠ 0 →\n    ∀ n : ℕ, 0 < n →\n      (∃ w, GrosjeanHuilletCarlemanInverse.IsJordanChain α n w) ∧\n      ∀ w, GrosjeanHuilletCarlemanInverse.IsJordanChain α n w →\n        IsUnit w.det ∧ ∀ k j : Fin n, k ≤ j → w⁻¹ k j = GrosjeanHuilletCarlemanInverse.sigma α n k.val j\n",
+    "state": "preparing",
+    "target_digest": "9b178b162703d649d84d61abac261eb741c6180e8ada71105d344ac675a4bf53"
+  },
+  "target_id": "proposition"
+}
