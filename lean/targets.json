@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172009-761A-GrosjeanHuilletCarlemanInverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(\\alpha_r)_{r\\ge 0}$ be a real sequence with $\\alpha_0=0$, $\\alpha_1=1$, and $\\alpha_2\\ne0$. Form the formal power series $\\phi(x)=\\sum_{r\\ge 1}\\alpha_r x^r$. For each integer $N\\ge 1$, let $P_N$ be its principal Carleman truncation, with entries $P_N(i,j)=[x^j]\\phi(x)^i$ for $1\\le i,j\\le N$.\n\nWrite $W=[w_1,\\ldots,w_N]$. A normalized upper triangular Jordan-chain matrix for $P_N$ has $w_1=e_1=(1,0,\\ldots,0)^{\\mathsf T}$ and $P_Nw_1=w_1$. For $2\\le k\\le N$ it satisfies $P_Nw_k=w_{k-1}+w_k$ and $w_k(1)=0$. For all $k$, it has $w_k(i)=0$ when $i>k$.\n\nFor $m\\ge 1$, let $\\sigma(m,j)$ sum $\\prod_{\\ell=1}^m P_N(i_\\ell,i_{\\ell+1})$ over all paths $1=i_1<\\cdots<i_{m+1}=j$. An empty sum is zero, in particular for $j\\le m$. Set $\\sigma(0,j)=\\delta_{1j}$, which equals $1$ at $j=1$ and $0$ otherwise.\n\nFor every such sequence and every $N\\ge 1$, prove that a normalized upper triangular Jordan-chain matrix exists and that every such $W$ is invertible and satisfies\n$$\n(W^{-1})_{k,j}=\\sigma(k-1,j)\\qquad(1\\le k\\le j\\le N).\n$$",
+          "title": "Grosjean–Huillet conjecture on the inverse of a critical Carleman Jordan chain",
+          "value": "The identity replaces matrix inversion by finite sums of weighted increasing paths. These weights are the coefficients that enter the critical iteration formula in Eq. (10)."
+        },
+        "zh": {
+          "statement": "设 $(\\alpha_r)_{r\\ge 0}$ 为实数列，满足 $\\alpha_0=0$、$\\alpha_1=1$、$\\alpha_2\\ne0$。令 $\\phi(x)=\\sum_{r\\ge 1}\\alpha_r x^r$ 为形式幂级数。对每个整数 $N\\ge 1$，取其 Carleman 矩阵的 $N$ 阶主截断 $P_N$，其元素为 $P_N(i,j)=[x^j]\\phi(x)^i$（$1\\le i,j\\le N$）。\n\n记 $W=[w_1,\\ldots,w_N]$。称 $W$ 为 $P_N$ 的归一化上三角 Jordan 链矩阵，如果 $w_1=e_1=(1,0,\\ldots,0)^{\\mathsf T}$ 且 $P_Nw_1=w_1$，对 $2\\le k\\le N$ 有 $P_Nw_k=w_{k-1}+w_k$ 与 $w_k(1)=0$，并且对每个 $k$，当 $i>k$ 时有 $w_k(i)=0$。\n\n对 $m\\ge 1$，令 $\\sigma(m,j)$ 为沿所有严格递增路径 $1=i_1<\\cdots<i_{m+1}=j$ 的权重 $\\prod_{\\ell=1}^m P_N(i_\\ell,i_{\\ell+1})$ 之和。空和取零，特别地，$j\\le m$ 时为零。令 $\\sigma(0,j)=\\delta_{1j}$，即 $j=1$ 时为 $1$，其余为 $0$。\n\n证明对每个满足上述条件的实数列与每个 $N\\ge 1$，均存在归一化上三角 Jordan 链矩阵，且每个这样的 $W$ 都可逆，并满足\n$$\n(W^{-1})_{k,j}=\\sigma(k-1,j)\\qquad(1\\le k\\le j\\le N).\n$$",
+          "title": "Grosjean–Huillet 关于临界 Carleman 矩阵的 Jordan 链逆矩阵的猜想",
+          "value": "该恒等式将矩阵求逆化为严格递增路径的有限加权和。这些路径权重进入原文式 (10) 的临界迭代公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nicolas Grosjean",
+          "Thierry Huillet"
+        ],
+        "locator": "§2.2, p. 7, the unnumbered conjecture immediately after the definition and examples of σ, before Eq. (10). The normalized chain and its first superdiagonal are in §2.2, p. 6. The Carleman matrix is defined by Eq. (2), §2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Grosjean and Huillet prescribe the normalized chain and its recursion on p. 6, and state the inverse-entry identity as a conjecture on p. 7 immediately before using it in Eq. (10).",
+        "revision": "adb70d7b9ae547be6e70fd4f2877bf40cf34bf7a",
+        "sha256": "b7cd930cd5f3810c25c131bd0d933279e0fc21cfabb42334c44415de1f8f0fd8"
+      },
+      "state": "preparing",
+      "target_digest": "9b178b162703d649d84d61abac261eb741c6180e8ada71105d344ac675a4bf53"
+    }
+  }
 }
